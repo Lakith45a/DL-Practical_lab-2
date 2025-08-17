@@ -1,0 +1,94 @@
+Exercise 2 Analysis: Neural Network Hidden Layer Size Effects
+
+
+EXPERIMENTAL SETUP:
+
+Dataset: Planar dataset (binary classification)
+
+Hidden layer sizes tested: [1, 2, 3, 4, 5, 20, 50]
+
+Training iterations: 5000
+
+Results obtained:
+
+1 hidden unit: 67.50%
+
+2 hidden units: 67.25%
+
+3 hidden units: 90.75%
+
+4 hidden units: 90.50%
+
+5 hidden units: 91.25%
+
+20 hidden units: 90.00%
+
+50 hidden units: 90.25%
+
+
+
+QUESTION 1: What happens when the number of hidden nodes increase?
+
+Answer:
+
+When the number of hidden nodes increases, performance transitions through three stages:
+
+1–2 nodes: Accuracy stays around ~67%, indicating severe underfitting. The model cannot capture the non-linear decision boundary.
+
+3–5 nodes: Accuracy jumps sharply to ~91%, showing optimal model capacity with balanced bias and variance.
+
+20–50 nodes: Accuracy plateaus and slightly decreases (~90%), indicating no real benefit from added complexity and possible mild overfitting.
+
+
+QUESTION 2: Can you explain the pattern of accuracy as hidden nodes increase?
+
+Answer:
+
+The accuracy pattern follows the classical bias-variance tradeoff, moving through three distinct phases:
+
+
+Phase 1: Severe Underfitting (1–2 nodes)
+
+Observation: Accuracy ~67%
+
+Explanation: With only 1–2 hidden units, the network is too simple to learn the complex decision boundary.
+
+Theory: High bias, low variance — the model consistently makes large errors regardless of training data.
+
+
+Phase 2: Optimal Complexity (3–5 nodes)
+
+Observation: Accuracy jumps to ~91%, peaking at 5 nodes.
+
+Explanation: This range provides enough neurons to learn the underlying data structure without overfitting.
+
+Theory: Balanced bias and variance — good generalization performance.
+
+
+Phase 3: Excess Capacity (20–50 nodes)
+
+Observation: Accuracy plateaus around 90% and slightly declines.
+
+Explanation: Adding more neurons increases model complexity but does not improve learning, since the dataset is relatively simple. This may introduce mild overfitting.
+
+Theory: Low bias, slightly increasing variance — the network memorizes small details without meaningful performance gain.
+
+
+Overall Pattern Explanation:
+
+Insufficient Capacity: <3 nodes can’t learn the task → poor accuracy.
+
+Adequate Capacity: 3–5 nodes capture the decision boundary → best accuracy (~91%).
+
+Excess Capacity: >5 nodes add parameters unnecessarily → no improvement, slight decline.
+
+
+CONCLUSIONS:
+
+Optimal hidden layer size: 5 nodes (91.25% accuracy).
+
+Minimum complexity needed: 3 nodes (first configuration achieving >90% accuracy).
+
+Key insight: The network requires at least 3 nodes to represent the decision boundary, but more than 5 nodes offers diminishing returns.
+
+Practical implication: For similar binary planar datasets, start with 3–5 hidden nodes to balance performance and efficiency.
